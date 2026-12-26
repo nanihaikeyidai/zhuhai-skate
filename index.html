@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <title>海风滑板 · 珠海 | 情侣路</title>
+  <meta name="theme-color" content="#182b2c">
+  <meta name="description" content="按珠海时间滑过情侣路的海风、海湾与城市。灯塔至银坑主线与拱北至唐家湾长线，程序化场景，基于公开数据示意。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-mode="loading">
+  <div id="stage" aria-label="实时三维海滨滑板场景"></div>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wave" viewBox="0 0 52 40">
+      <circle cx="26" cy="15" r="12.5" fill="currentColor"/>
+      <path d="M3 25 Q11 19 19 25 T35 25 T51 25 M3 33 Q11 27 19 33 T35 33 T51 33" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 24 24">
+      <path d="M3 7 H7 L9 4 H15 L17 7 H21 V19 H3Z"/><circle cx="12" cy="13" r="3.5"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5V19 M15.5 5V19" stroke-width="3.5"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 10 H6 L11 6 V18 L6 14 H3 Z M15 8 Q19 12 15 16 M18 5 Q25 12 18 19"/></symbol>
+  </svg>
+  <div id="loading"><svg viewBox="0 0 52 40"><use href="#wave"/></svg><b>正 在 铺 设 海 岸</b><span id="phase">准备画面</span></div>
+  <header id="top" class="hud">
+    <div class="brand"><svg viewBox="0 0 52 40"><use href="#wave"/></svg>
+      <div><b id="place">珠海 · 情侣路</b><small id="enPlace">ZHUHAI / COASTLINE</small></div>
+    </div>
+    <div class="tools">
+      <div id="time" role="group" aria-label="时光切换">
+        <div class="readout"><b id="clock">--:--</b><small id="skyName">珠海时间</small></div>
+        <div class="period">
+          <button data-light="0" aria-pressed="true" title="按当前珠海时间同步">自动</button>
+          <button data-light="1" aria-pressed="false" title="中午 12:00">日间</button>
+          <button data-light="2" aria-pressed="false" title="晚上 21:00">夜间</button>
+        </div>
+      </div>
+      <button id="auto" aria-label="巡航 F" aria-pressed="false" title="巡航 F">巡航</button>
+      <button id="view" aria-label="切换镜头 V" title="切换镜头 V"><svg><use href="#camera"/></svg><span id="viewName">跟随</span></button>
+      <button id="turn" data-key="u" aria-label="低速掉头 U" title="低速掉头 U">↶</button>
+      <button id="sound" aria-label="环境声 M" aria-pressed="true" title="声音 M"><svg><use href="#speaker"/></svg></button>
+      <button id="setting" aria-label="暂停 Esc" title="暂停 Esc"><svg><use href="#pause"/></svg></button>
+    </div>
+  </header>
+  <main id="overlay">
+    <section>
+      <div class="kicker"><i></i><span id="episode">爱情灯塔 / 银坑</span><b><span id="lineLen">10.06</span> KM</b></div>
+      <h1 id="headline">海风滑板</h1>
+      <div class="english">COAST <em>RIDE</em></div>
+      <p id="lead">从灯塔出发，滑过渔女和香炉湾，一路到银坑。</p>
+      <div id="routeChoice" class="switch" aria-label="选择路线">
+        <button id="routeSmall" aria-pressed="true">灯塔主线 <small>10.06 km</small></button>
+        <button id="routeFull" aria-pressed="false">滨海长线 <small>27.01 km</small></button>
+      </div>
+      <button id="start"><span id="startText">开始滑行</span><span class="go">↗</span></button>
+    </section>
+    <footer>
+      <div class="help"><span><kbd>W</kbd>蹬地</span><span><kbd>A</kbd><kbd>D</kbd>转向</span><span><kbd>Shift</kbd>压板</span><span><kbd>空格</kbd>刹滑</span><span><kbd>J</kbd>跳跃</span><span><kbd>K</kbd>转板 360°</span><span><kbd>F</kbd>巡航</span><span><kbd>V</kbd>镜头</span><span><kbd>拖动</kbd>环视</span></div>
+      <span class="hint">点一下 W 蹬一次，按住连续蹬地。Shift 配合方向键压板，J 起跳后按 K 转板。</span>
+    </footer>
+  </main>
+  <div id="inRide" class="hud">
+    <div class="speedBlock">
+      <div id="action">准备</div>
+      <div><strong id="speed">0</strong><i>KM/H</i></div>
+      <div class="meter"><b id="meter"></b></div>
+      <div class="measure"><span><b id="distance">0.00</b> km</span> <span><b id="score">0</b> 分</span></div>
+    </div>
+    <div id="toast" role="status"></div>
+    <button id="sight" aria-pressed="false" title="观景或返回跟随视角 L"><kbd>L</kbd><span>看海</span></button>
+    <div class="route">
+      <div class="course"><span id="routeStatus">海湾</span><i></i><span id="routePercent">0 / 10.06 km</span></div>
+      <div class="track"><div id="progress"></div></div>
+      <button id="routeToggle" aria-expanded="false" aria-controls="routePanel"><span id="routeName">爱情灯塔 → 银坑</span><span>选站 ↗</span></button>
+    </div>
+    <canvas id="map" width="268" height="268" aria-label="前方路线示意"></canvas>
+    <aside id="keyGuide" aria-label="操作指引">
+      <div class="keyHead"><b>操作指引</b><button id="guideToggle" aria-pressed="true">收起</button></div>
+      <div class="help"><span data-k="w|arrowup"><kbd>W</kbd>蹬地</span><span data-k="a|d|arrowleft|arrowright"><kbd>A</kbd><kbd>D</kbd>转向</span><span data-k="shift"><kbd>Shift</kbd>压板</span><span data-k="space|s|arrowdown"><kbd>空格</kbd>刹滑</span><span data-k="j"><kbd>J</kbd>跳跃</span><span data-k="k"><kbd>K</kbd>转板 360°</span><span data-k="f"><kbd>F</kbd>巡航</span><span data-k="v|c"><kbd>V</kbd>镜头</span><span data-k="u"><kbd>U</kbd>掉头</span><span data-k="t"><kbd>T</kbd>时段</span><span data-k="m"><kbd>M</kbd>声音</span><span data-k="r"><kbd>R</kbd>重来</span><span data-k="h"><kbd>H</kbd>隐藏</span><span data-k="escape"><kbd>Esc</kbd>暂停</span></div>
+      <small>拖动环视　L 观景　J 后按 K 转板</small>
+    </aside>
+  </div>
+  <div id="routePanel" hidden role="dialog" aria-label="路线与选站">
+    <div class="panelHead"><b>沿途选站</b><span id="tripLen">10.06 km</span><button id="closePanel" aria-label="关闭选站">×</button></div>
+    <div class="switch">
+      <button id="shortLine">灯塔 → 银坑</button><button id="longLine">拱北 → 唐家湾</button>
+    </div>
+    <nav id="stops" aria-label="移动到沿途地标"></nav>
+    <div id="panelBottom"><small>切线或选站会重新计程</small><button id="reset">从起点重来 ↗</button></div>
+  </div>
+  <div id="touch" class="hud">
+    <div><button data-key="a" aria-label="向左">‹</button><button data-key="d" aria-label="向右">›</button><button data-key="shift" aria-label="压板">压板</button></div>
+    <div><button data-key=" " aria-label="刹车">刹</button><button data-key="j" aria-label="跳跃">跳</button><button data-key="k" aria-label="转板 360 度">360°</button><button data-key="w" class="gas">蹬地</button></div>
+  </div>
+  <a id="credits" href="./credits.html" target="_blank" rel="noopener">© OpenStreetMap contributors · 路线示意 / 数据说明 ↗</a>
+  <div id="fatal" hidden role="alert"></div>
+  <script type="module" src="./boot.js"></script>
+</body>
+</html>

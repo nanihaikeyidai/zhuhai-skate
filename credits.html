@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>珠海 · 海风滑板 | 里程与地图数据</title>
+  <link rel="icon" href="data:,">
+  <meta name="referrer" content="no-referrer">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#213b40;font:16px/1.82 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:780px;padding:62px 24px;margin:auto}
+    header{background:#153b43;color:#f3f2e9}header main{padding-block:52px 40px}header b{font:600 11px/1.5 system-ui;color:#efbb75;letter-spacing:.23em}
+    h1{font-size:clamp(34px,6.6vw,48px);margin:14px 0;letter-spacing:.035em}header p{font-size:15px;max-width:36em;color:#d9ebe7;margin:0}svg{width:128px;float:right;margin-top:30px}
+    h2{font-size:23px;margin:2.1em 0 .75em}h2:first-child{margin-top:0}p{margin:.8em 0}small,aside{display:block;color:#4a6368;font-size:14px}a{color:#006460;text-underline-offset:4px}a:focus-visible{outline:2px solid #d98439}
+    section{display:flex;flex-wrap:wrap;gap:12px}section div{flex:1 1 270px;background:#fff;border-radius:10px;padding:17px 20px}strong{font:650 30px/1.4 system-ui;display:block;font-variant-numeric:tabular-nums}aside{border-left:3px solid #d39654;padding:.3em 1em;margin-block:1.6em}
+    dt{font-weight:bold;font-family:Consolas,monospace;font-size:15px}dd{margin:0 0 .9em;font-size:14px}footer{margin-top:2em;padding-top:1em;border-top:1px solid #ccd3cb}
+    @media(max-width:540px){svg{width:66px;margin-top:54px}main{padding-block:36px}}@media(max-width:356px){svg{display:none}}
+  </style>
+</head>
+<body>
+  <header><main>
+    <svg aria-hidden="true" viewBox="0 0 120 100" fill="none" stroke="#f4ead5" stroke-width="2.6">
+      <circle cx="64" cy="36" r="25" fill="#efbb75" stroke="none"/>
+      <path d="M4 61 Q18 51 32 61 T60 61 T88 61 T116 61 M4 72 Q18 62 32 72 T60 72 T88 72 T116 72 M4 83 Q18 73 32 83 T60 83 T88 83 T116 83"/>
+    </svg>
+    <b>珠海 · 海风滑板　/　COAST RIDE</b>
+    <h1>这条路有多长</h1>
+    <p>从爱情灯塔穿过栈桥，沿着海湾的弧线北上。小地图以滑行方向为准，进度条显示沿线里程。</p>
+  </main></header>
+  <main>
+    <section>
+      <div>主线 · 爱情灯塔 → 银坑<strong>10.06 km</strong><small>含约 205 米栈桥和广场接线</small></div>
+      <div>长线 · 拱北 → 唐家湾<strong>27.01 km</strong><small>沿情侣南路、情侣中路、港湾大道、情侣北路到唐淇路</small></div>
+    </section>
+    <p>按 WGS84 椭球计算沿线距离。长线约 76.4% 能匹配相邻的已标注骑行道，其余路段由道路走向、临海侧偏移和曲线平滑推算。灯塔接线沿栈桥和广场接入主干道。里程按平面滑行线计算，绕行、转向和掉头会改变个人累计里程。</p>
+    <aside>本作是滑板游戏。路线和地形为公开数据推算的示意，路面宽度、坡度、建筑、海岸和灯光均做了场景处理。长线仅覆盖上述区间。请勿用于导航、测绘或估算实际通行条件。100 km/h 属于游戏设定。</aside>
+    <h2>地图与地形</h2>
+    <p>道路、地标、岸线、建筑轮廓和用地来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>，采用 <a href="https://download.geofabrik.de/asia/china/guangdong.html">Geofabrik 广东提取数据</a>（2026-12-25）。下方衍生数据库按 <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a> 提供，可直接下载。</p>
+    <p><a download="route.json" href="./map/route.json">路线、地标和建筑 · JSON</a>　<a download="heights.dat" href="./map/heights.dat">高程与地表网格 · GZIP</a></p>
+    <p>高程取自 <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> 的 Skadi N22E113 分幅，原始采样间距约 30 米，经过插值和道路整平。<a href="https://github.com/tilezen/joerd/blob/master/docs/data-sources.md">数据来源</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">提供方说明</a></p>
+    <small lang="en">Global ETOPO1 terrain data courtesy of NOAA. Global GMTED2010, SRTM and United States 3DEP terrain data courtesy of the U.S. Geological Survey.</small>
+    <h2>如何读取数据</h2>
+    <p>平面采用以灯塔为中心的 WGS84 方位等距投影。anchor 数组按经度、纬度排列。局部 x 向东、y 向北，海拔相对海平面。除以下注明外，距离单位均为米。</p>
+    <dl>
+      <dt>route.json · positions / access</dt>
+      <dd>主干线按 step 等距采样，每行依次为东坐标、北坐标、海拔（均为厘米）、距岸距离（分米）、沙滩、城市及公园权重（百分数）。access 为灯塔接线的东、北坐标（厘米）。接线长 spur，汇入长线里程 junction 处，主线终点为 finish。</dd>
+      <dt>marks / buildings / coastlines</dt>
+      <dd>地标包含沿线里程 s、局部坐标 xy 及经纬度 geo。建筑依次记录东、北坐标，地面高度、宽、深、朝向角（弧度）、估算高度及样式编号。海岸线为局部坐标折线。</dd>
+      <dt>heights.dat</dt>
+      <dd>GZIP 解压后，从 (x0, y0) 起由南向北共 rows 行，每行从西向东 width 格，格距 spacing。每格 4 字节。前两字节为小端有符号 16 位高程（分米）。第三字节是有符号 8 位岸距，乘 1.5 得米数，陆地为正。末字节的最低位代表沙滩，次低位代表公园。</dd>
+    </dl>
+    <h2>日照、声音与画面</h2>
+    <p>自动模式将设备时钟换算为珠海时间（UTC+8），依照 <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA 太阳位置近似算法</a> 计算方位、高度和晨昏。时钟未联网校时，云海与车流为模拟效果。日间和夜间固定在 12:00 与 21:00。</p>
+    <p>场景、人物、纹理和动作由程序生成。浏览器内使用 <a href="./vendor/LICENSE-three.txt">Three.js r180 · MIT 许可</a> 渲染，音效由 OpenAI Sound 生成并经剪辑、混合，通过 Web Audio 根据速度、地面接触和车辆相对位置播放。</p>
+    <footer><small>关闭本页即可回到游戏。按 Esc 继续，或点击「继续滑行」。</small></footer>
+  </main>
+</body>
+</html>
