@@ -2,6 +2,10 @@
 
 [在浏览器中开始滑行](https://nanihaikeyidai.github.io/zhuhai-skate/) · [轻量模式](https://nanihaikeyidai.github.io/zhuhai-skate/?quality=lite)
 
+**[下载离线版 HTML（约 7.95 MB）](https://github.com/nanihaikeyidai/zhuhai-skate/raw/refs/heads/main/Zhuhai-Skate-v3-offline.html)**
+
+保存完整的 `Zhuhai-Skate-v3-offline.html`，用新版 Chrome 或 Edge 双击打开，点「开始滑行」启用声音。游戏、地图和音效都在这一个文件里，无需联网。若浏览器直接显示网页，右键下载链接并选择「链接另存为」。
+
 从爱情灯塔向北滑过珠海渔女、香炉湾和远处的日月贝，到银坑约 10.06 公里。也可以选拱北至唐家湾的 27.01 公里长线，在选站面板跳到沿途地标。
 
 ## 怎么玩
